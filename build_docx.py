@@ -12,8 +12,9 @@ from docx.opc.packuri import PackURI
 from docx.opc.constants import RELATIONSHIP_TYPE as RT
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SRC = os.path.join(HERE, 'IT와법연구_상세목차_및_초고_v1.md')
-OUT = os.path.join(HERE, 'IT와법연구_PQC입법_초고_v1.docx')
+SRC = os.path.join(HERE, 'IT와법연구_상세목차_및_초고_v2.md')
+OUT = os.path.join(HERE, 'IT와법연구_PQC입법_초고_v2.docx')
+DOCS_DIR = os.path.join(os.path.dirname(os.path.dirname(HERE)), 'documents')
 FONT = 'Kopub바탕'
 
 W_NS = 'http://schemas.openxmlformats.org/wordprocessingml/2006/main'
@@ -368,9 +369,22 @@ def build_main(doc, main_text, fn_defs, fn_map):
             set_para_fmt(p, size=9.5, line=320, before=120, after=120, first=0, left=400, align='both')
             add_text_with_inline(p, ' '.join(quote_lines), size=9.5)
             continue
-        if s.startswith('<표 '):
+        # figure image: ![alt](relative/path.png)
+        m_img = re.match(r'^!\[.*?\]\((.+?)\)\s*$', s)
+        if m_img:
+            rel = m_img.group(1).strip()
+            img_path = rel if os.path.isabs(rel) else os.path.join(HERE, rel)
             p = doc.add_paragraph()
-            set_para_fmt(p, size=9.5, line=260, before=160, after=80, first=0, align='center', keep_next=True)
+            set_para_fmt(p, size=10, line=240, before=160, after=60, first=0, align='center', keep_next=True)
+            run = p.add_run()
+            run.add_picture(img_path, width=Mm(122))
+            i += 1; continue
+        if s.startswith('<표 ') or s.startswith('<그림 '):
+            p = doc.add_paragraph()
+            if s.startswith('<그림 '):
+                set_para_fmt(p, size=9.5, line=260, before=20, after=80, first=0, align='center', keep_lines=True)
+            else:
+                set_para_fmt(p, size=9.5, line=260, before=160, after=80, first=0, align='center', keep_next=True)
             add_text_with_inline(p, s, size=9.5, base_bold=True)
             i += 1; continue
         if s.startswith('주:'):
@@ -430,9 +444,9 @@ def main():
     cp = doc.core_properties
     cp.title = '금융권 양자내성암호 전환 의무의 입법 방안: 자율보안 원칙과의 조화를 중심으로'
     cp.author = '이종재'
-    cp.subject = '《IT와 법 연구》 제34집 투고 초고 v1'
+    cp.subject = '《IT와 법 연구》 제34집 투고 초고 v2'
     cp.keywords = '양자내성암호, 전자금융거래법, 신용정보법, 자율보안, 법률유보, 암호 민첩성'
-    cp.comments = '기준일 2026-12-18 · 소속 Independent Researcher'
+    cp.comments = '기준일 2026-12-18 · 소속 Independent Researcher · 각주 69개·표 9개·그림 1개'
 
     # footnotes part
     fn_xml = build_footnotes_xml(footnotes)
@@ -444,6 +458,11 @@ def main():
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     doc.save(OUT)
     print('saved', OUT)
+    if os.path.isdir(DOCS_DIR):
+        import shutil
+        dst = os.path.join(DOCS_DIR, os.path.basename(OUT))
+        shutil.copy2(OUT, dst)
+        print('copied', dst)
 
 
 if __name__ == '__main__':
