@@ -117,8 +117,8 @@ def plot_heatmap(df: pd.DataFrame, fig_path: Path) -> None:
     # 3행 × 2열: 왼쪽 전체(X 3~50), 오른쪽 임계 구간 확대(X 3~12)
     fig, axes = plt.subplots(
         3, 2,
-        figsize=(4.9, 5.9),
-        gridspec_kw={"width_ratios": [2.35, 1.0], "hspace": 0.42, "wspace": 0.12},
+        figsize=(5.3, 4.7),
+        gridspec_kw={"width_ratios": [2.35, 1.0], "hspace": 0.50, "wspace": 0.12},
         sharey=True,
     )
     norm = TwoSlopeNorm(vmin=-20, vcenter=0, vmax=9)
@@ -216,7 +216,7 @@ def plot_heatmap(df: pd.DataFrame, fig_path: Path) -> None:
         "Mosca 부등식 민감도: X 3~50년 × Y 3~8년 (기준연도 2026년, 점선 X+Y=Z−2026)",
         fontsize=7.8, y=0.995,
     )
-    fig.subplots_adjust(left=0.075, right=0.855, top=0.925, bottom=0.075)
+    fig.subplots_adjust(left=0.075, right=0.855, top=0.915, bottom=0.085)
     fig.savefig(fig_path, dpi=300)
     plt.close(fig)
 

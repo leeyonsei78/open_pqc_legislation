@@ -12,8 +12,8 @@ from docx.opc.packuri import PackURI
 from docx.opc.constants import RELATIONSHIP_TYPE as RT
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SRC = os.path.join(HERE, 'IT와법연구_상세목차_및_초고_v3.md')
-OUT = os.path.join(HERE, 'IT와법연구_PQC입법_초고_v3.docx')
+SRC = os.path.join(HERE, 'IT와법연구_상세목차_및_초고_v4.md')
+OUT = os.path.join(HERE, 'IT와법연구_PQC입법_초고_v4.docx')
 DOCS_DIR = os.path.join(os.path.dirname(os.path.dirname(HERE)), 'documents')
 FONT = 'Kopub바탕'
 
@@ -123,7 +123,7 @@ def set_cell_shading(cell, fill):
     tcPr.append(shd)
 
 
-def set_cell_margins(table, top=40, bottom=40, left=80, right=80):
+def set_cell_margins(table, top=20, bottom=20, left=70, right=70):
     tblPr = table._tbl.tblPr
     mar = OxmlElement('w:tblCellMar')
     for k, v in (('top', top), ('bottom', bottom), ('left', left), ('right', right)):
@@ -137,7 +137,7 @@ def mark_header_row(row):
     cant = OxmlElement('w:cantSplit'); cant.set(qn('w:val'), 'true'); trPr.append(cant)
 
 
-def add_table(doc, rows, size=9, is_toc=False):
+def add_table(doc, rows, size=8.5, is_toc=False):
     ncols = len(rows[0])
     tbl = doc.add_table(rows=len(rows), cols=ncols)
     tbl.style = 'Table Grid'
@@ -151,7 +151,7 @@ def add_table(doc, rows, size=9, is_toc=False):
             parts = txt.split('<br>')
             for pi, part in enumerate(parts):
                 p = cell.paragraphs[0] if pi == 0 else cell.add_paragraph()
-                set_para_fmt(p, size=size, line=260, before=0, after=0, first=0,
+                set_para_fmt(p, size=size, line=240, before=0, after=0, first=0,
                              align='left' if not is_toc else 'left')
                 if is_toc and part.strip().startswith(('Ⅰ', 'Ⅱ', 'Ⅲ', 'Ⅳ', 'Ⅴ', 'Ⅵ', 'Ⅶ')):
                     run = p.add_run(part.strip()); set_run_font(run, size, True)
@@ -317,7 +317,7 @@ def build_main(doc, main_text, fn_defs, fn_map):
                 i += 1
             # detect TOC table: 2 cols and contains Ⅰ and Ⅳ
             is_toc = len(rows) == 1 and len(rows[0]) == 2 and 'Ⅳ' in rows[0][1] and 'Ⅰ' in rows[0][0]
-            add_table(doc, rows, size=9, is_toc=is_toc)
+            add_table(doc, rows, size=8.5, is_toc=is_toc)
             continue
         if s.startswith('# ') and not s.startswith('## '):
             p = doc.add_paragraph()
@@ -341,23 +341,23 @@ def build_main(doc, main_text, fn_defs, fn_map):
             else:
                 in_refs = False
             p = doc.add_paragraph()
-            set_para_fmt(p, size=11.5, line=260, before=240, after=80, first=0, align='left', keep_next=True)
+            set_para_fmt(p, size=11.5, line=260, before=160, after=50, first=0, align='left', keep_next=True)
             r = p.add_run(h); set_run_font(r, 11.5, True)
             i += 1; continue
         if s.startswith('### '):
             h = s[4:].strip()
             p = doc.add_paragraph()
             if in_refs:
-                set_para_fmt(p, size=10.5, line=260, before=140, after=40, first=0, align='left', keep_next=True)
+                set_para_fmt(p, size=10.5, line=260, before=100, after=20, first=0, align='left', keep_next=True)
                 r = p.add_run(h); set_run_font(r, 10.5, True)
             else:
-                set_para_fmt(p, size=10.5, line=300, before=160, after=40, first=0, align='left', keep_next=True)
+                set_para_fmt(p, size=10.5, line=300, before=100, after=20, first=0, align='left', keep_next=True)
                 r = p.add_run(h); set_run_font(r, 10.5, True)
             i += 1; continue
         if s.startswith('#### '):
             h = s[5:].strip()
             p = doc.add_paragraph()
-            set_para_fmt(p, size=10, line=360, before=60, after=20, first=0, align='left', keep_next=True)
+            set_para_fmt(p, size=10, line=360, before=40, after=10, first=0, align='left', keep_next=True)
             r = p.add_run(h); set_run_font(r, 10, True)
             i += 1; continue
         if s.startswith('> '):
@@ -377,19 +377,19 @@ def build_main(doc, main_text, fn_defs, fn_map):
             p = doc.add_paragraph()
             set_para_fmt(p, size=10, line=240, before=160, after=60, first=0, align='center', keep_next=True)
             run = p.add_run()
-            run.add_picture(img_path, width=Mm(122))
+            run.add_picture(img_path, width=Mm(118))
             i += 1; continue
         if s.startswith('<표 ') or s.startswith('<그림 '):
             p = doc.add_paragraph()
             if s.startswith('<그림 '):
                 set_para_fmt(p, size=9.5, line=260, before=20, after=40, first=0, align='center', keep_lines=True)
             else:
-                set_para_fmt(p, size=9.5, line=260, before=120, after=40, first=0, align='center', keep_next=True)
+                set_para_fmt(p, size=9.5, line=260, before=80, after=20, first=0, align='center', keep_next=True)
             add_text_with_inline(p, s, size=9.5, base_bold=True)
             i += 1; continue
         if s.startswith('주:'):
             p = doc.add_paragraph()
-            set_para_fmt(p, size=8.5, line=260, before=20, after=120, first=0, align='left')
+            set_para_fmt(p, size=8.5, line=260, before=10, after=60, first=0, align='left')
             add_text_with_inline(p, s, size=8.5)
             i += 1; continue
         # reference item (inside 참고문헌 and after ### headings)
@@ -444,9 +444,9 @@ def main():
     cp = doc.core_properties
     cp.title = '금융권 양자내성암호 전환 의무의 입법 방안: 자율보안 원칙과의 조화를 중심으로'
     cp.author = '이종재'
-    cp.subject = '《IT와 법 연구》 제34집 투고 초고 v3(40쪽 이내 압축판)'
+    cp.subject = '《IT와 법 연구》 제34집 투고 초고 v4(실측 40쪽 이내 정밀 압축판)'
     cp.keywords = '양자내성암호, 전자금융거래법, 신용정보법, 자율보안, 법률유보, 암호 민첩성'
-    cp.comments = '기준일 2026-12-18 · 소속 Independent Researcher · 각주 69개·표 8개·그림 1개 · v3 압축' 
+    cp.comments = '기준일 2026-12-18 · 소속 Independent Researcher · 각주 69개·표 8개·그림 1개(118mm) · v4 정밀 압축' 
 
     # footnotes part
     fn_xml = build_footnotes_xml(footnotes)
