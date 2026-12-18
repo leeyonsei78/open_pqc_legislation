@@ -12,8 +12,8 @@ from docx.opc.packuri import PackURI
 from docx.opc.constants import RELATIONSHIP_TYPE as RT
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SRC = os.path.join(HERE, 'IT와법연구_상세목차_및_초고_v4.md')
-OUT = os.path.join(HERE, 'IT와법연구_PQC입법_초고_v4.docx')
+SRC = os.path.join(HERE, 'IT와법연구_상세목차_및_초고_v5.md')
+OUT = os.path.join(HERE, 'IT와법연구_PQC입법_초고_v5.docx')
 DOCS_DIR = os.path.join(os.path.dirname(os.path.dirname(HERE)), 'documents')
 FONT = 'Kopub바탕'
 
@@ -406,7 +406,10 @@ def build_main(doc, main_text, fn_defs, fn_map):
 
 
 def main():
-    md = open(SRC, encoding='utf-8').read()
+    # optional arguments: python3 build_docx.py [src.md [out.docx]]
+    src = sys.argv[1] if len(sys.argv) > 1 else SRC
+    out = sys.argv[2] if len(sys.argv) > 2 else OUT
+    md = open(src, encoding='utf-8').read()
     cover_text, main_text, fn_defs = parse_md(md)
 
     # map footnote source numbers to sequential ids in order of appearance
@@ -444,9 +447,9 @@ def main():
     cp = doc.core_properties
     cp.title = '금융권 양자내성암호 전환 의무의 입법 방안: 자율보안 원칙과의 조화를 중심으로'
     cp.author = '이종재'
-    cp.subject = '《IT와 법 연구》 제34집 투고 초고 v4(실측 40쪽 이내 정밀 압축판)'
+    cp.subject = '《IT와 법 연구》 제34집 투고 초고 v5(문체 윤문판)'
     cp.keywords = '양자내성암호, 전자금융거래법, 신용정보법, 자율보안, 법률유보, 암호 민첩성'
-    cp.comments = '기준일 2026-12-18 · 소속 Independent Researcher · 각주 69개·표 8개·그림 1개(118mm) · v4 정밀 압축' 
+    cp.comments = '기준일 2026-12-18 · 소속 Independent Researcher · 각주 69개·표 8개·그림 1개(118mm) · v5 문체 윤문' 
 
     # footnotes part
     fn_xml = build_footnotes_xml(footnotes)
@@ -455,13 +458,13 @@ def main():
                 fn_xml.encode('utf-8'), doc.part.package)
     doc.part.relate_to(part, RT.FOOTNOTES)
 
-    os.makedirs(os.path.dirname(OUT), exist_ok=True)
-    doc.save(OUT)
-    print('saved', OUT)
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    doc.save(out)
+    print('saved', out)
     if os.path.isdir(DOCS_DIR):
         import shutil
-        dst = os.path.join(DOCS_DIR, os.path.basename(OUT))
-        shutil.copy2(OUT, dst)
+        dst = os.path.join(DOCS_DIR, os.path.basename(out))
+        shutil.copy2(out, dst)
         print('copied', dst)
 
 
