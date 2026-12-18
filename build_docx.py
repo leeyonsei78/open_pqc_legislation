@@ -12,8 +12,8 @@ from docx.opc.packuri import PackURI
 from docx.opc.constants import RELATIONSHIP_TYPE as RT
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SRC = os.path.join(HERE, 'IT와법연구_상세목차_및_초고_v2.md')
-OUT = os.path.join(HERE, 'IT와법연구_PQC입법_초고_v2.docx')
+SRC = os.path.join(HERE, 'IT와법연구_상세목차_및_초고_v3.md')
+OUT = os.path.join(HERE, 'IT와법연구_PQC입법_초고_v3.docx')
 DOCS_DIR = os.path.join(os.path.dirname(os.path.dirname(HERE)), 'documents')
 FONT = 'Kopub바탕'
 
@@ -341,23 +341,23 @@ def build_main(doc, main_text, fn_defs, fn_map):
             else:
                 in_refs = False
             p = doc.add_paragraph()
-            set_para_fmt(p, size=11.5, line=260, before=320, after=140, first=0, align='left', keep_next=True)
+            set_para_fmt(p, size=11.5, line=260, before=240, after=80, first=0, align='left', keep_next=True)
             r = p.add_run(h); set_run_font(r, 11.5, True)
             i += 1; continue
         if s.startswith('### '):
             h = s[4:].strip()
             p = doc.add_paragraph()
             if in_refs:
-                set_para_fmt(p, size=10.5, line=260, before=200, after=80, first=0, align='left', keep_next=True)
+                set_para_fmt(p, size=10.5, line=260, before=140, after=40, first=0, align='left', keep_next=True)
                 r = p.add_run(h); set_run_font(r, 10.5, True)
             else:
-                set_para_fmt(p, size=10.5, line=300, before=240, after=80, first=0, align='left', keep_next=True)
+                set_para_fmt(p, size=10.5, line=300, before=160, after=40, first=0, align='left', keep_next=True)
                 r = p.add_run(h); set_run_font(r, 10.5, True)
             i += 1; continue
         if s.startswith('#### '):
             h = s[5:].strip()
             p = doc.add_paragraph()
-            set_para_fmt(p, size=10, line=360, before=120, after=40, first=0, align='left', keep_next=True)
+            set_para_fmt(p, size=10, line=360, before=60, after=20, first=0, align='left', keep_next=True)
             r = p.add_run(h); set_run_font(r, 10, True)
             i += 1; continue
         if s.startswith('> '):
@@ -382,25 +382,25 @@ def build_main(doc, main_text, fn_defs, fn_map):
         if s.startswith('<표 ') or s.startswith('<그림 '):
             p = doc.add_paragraph()
             if s.startswith('<그림 '):
-                set_para_fmt(p, size=9.5, line=260, before=20, after=80, first=0, align='center', keep_lines=True)
+                set_para_fmt(p, size=9.5, line=260, before=20, after=40, first=0, align='center', keep_lines=True)
             else:
-                set_para_fmt(p, size=9.5, line=260, before=160, after=80, first=0, align='center', keep_next=True)
+                set_para_fmt(p, size=9.5, line=260, before=120, after=40, first=0, align='center', keep_next=True)
             add_text_with_inline(p, s, size=9.5, base_bold=True)
             i += 1; continue
         if s.startswith('주:'):
             p = doc.add_paragraph()
-            set_para_fmt(p, size=8.5, line=260, before=40, after=160, first=0, align='left')
+            set_para_fmt(p, size=8.5, line=260, before=20, after=120, first=0, align='left')
             add_text_with_inline(p, s, size=8.5)
             i += 1; continue
         # reference item (inside 참고문헌 and after ### headings)
         if in_refs and not s.startswith('### '):
             p = doc.add_paragraph()
-            set_para_fmt(p, size=10, line=432, before=0, after=40, first=0, left=700, hanging=700, align='both')
+            set_para_fmt(p, size=10, line=432, before=0, after=0, first=0, left=700, hanging=700, align='both')
             add_text_with_inline(p, s, size=10)
             i += 1; continue
         # normal paragraph
         p = doc.add_paragraph()
-        set_para_fmt(p, size=10, line=432, before=0, after=60, first=200, align='both')
+        set_para_fmt(p, size=10, line=432, before=0, after=0, first=200, align='both')
         add_text_with_inline(p, s, size=10, fn_map=fn_map)
         i += 1
 
@@ -444,9 +444,9 @@ def main():
     cp = doc.core_properties
     cp.title = '금융권 양자내성암호 전환 의무의 입법 방안: 자율보안 원칙과의 조화를 중심으로'
     cp.author = '이종재'
-    cp.subject = '《IT와 법 연구》 제34집 투고 초고 v2'
+    cp.subject = '《IT와 법 연구》 제34집 투고 초고 v3(40쪽 이내 압축판)'
     cp.keywords = '양자내성암호, 전자금융거래법, 신용정보법, 자율보안, 법률유보, 암호 민첩성'
-    cp.comments = '기준일 2026-12-18 · 소속 Independent Researcher · 각주 69개·표 9개·그림 1개'
+    cp.comments = '기준일 2026-12-18 · 소속 Independent Researcher · 각주 69개·표 8개·그림 1개 · v3 압축' 
 
     # footnotes part
     fn_xml = build_footnotes_xml(footnotes)
