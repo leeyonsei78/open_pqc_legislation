@@ -12,8 +12,8 @@ from docx.opc.packuri import PackURI
 from docx.opc.constants import RELATIONSHIP_TYPE as RT
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SRC = os.path.join(HERE, 'IT와법연구_상세목차_및_초고_v5.md')
-OUT = os.path.join(HERE, 'IT와법연구_PQC입법_초고_v5.docx')
+SRC = os.path.join(HERE, 'IT와법연구_상세목차_및_초고_v6.md')
+OUT = os.path.join(HERE, 'IT와법연구_PQC입법_초고_v6.docx')
 DOCS_DIR = os.path.join(os.path.dirname(os.path.dirname(HERE)), 'documents')
 FONT = 'Kopub바탕'
 
@@ -447,9 +447,9 @@ def main():
     cp = doc.core_properties
     cp.title = '금융권 양자내성암호 전환 의무의 입법 방안: 자율보안 원칙과의 조화를 중심으로'
     cp.author = '이종재'
-    cp.subject = '《IT와 법 연구》 제34집 투고 초고 v5(문체 윤문판)'
+    cp.subject = '《IT와 법 연구》 제34집 투고 초고 v6(개인정보위 과징금 감경 방침 반영)'
     cp.keywords = '양자내성암호, 전자금융거래법, 신용정보법, 자율보안, 법률유보, 암호 민첩성'
-    cp.comments = '기준일 2026-12-18 · 소속 Independent Researcher · 각주 69개·표 8개·그림 1개(118mm) · v5 문체 윤문' 
+    cp.comments = '기준일 2026-12-18 · 소속 Independent Researcher · 각주 70개·표 8개·그림 1개(118mm) · v6 개보위 과징금 감경 방침 반영' 
 
     # footnotes part
     fn_xml = build_footnotes_xml(footnotes)
