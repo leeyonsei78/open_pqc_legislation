@@ -9,3 +9,6 @@ tmp/
 
 # 기타 스크래치
 *.js
+
+# KLRI 투고 패키지 양식·신청서(원본 양식·작성본 포함)
+!klri_submission/forms/*.hwp
